@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+dist/
+build/
+*.egg-info/
+.venv/
+report.png
+
+# Fichiers temporaires des tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Fichiers propres aux éditeurs
+.vscode/
+.idea/
+.env
+
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+05_debug.mp4
