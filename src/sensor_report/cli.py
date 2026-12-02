@@ -1,5 +1,7 @@
 """Interface en ligne de commande (click)."""
 
+import logging
+
 import click
 
 from sensor_report import __version__
@@ -19,6 +21,7 @@ def read_or_exit(path):
 @click.version_option(__version__, prog_name="sensor-report")
 def main():
     """Analyse de mesures de capteurs à partir d'un fichier CSV."""
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 
 @main.command()

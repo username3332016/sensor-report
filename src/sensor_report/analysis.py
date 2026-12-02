@@ -19,8 +19,7 @@ def load_readings(path):
 
     missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
     if missing:
-        logger.error("Missing required columns: %s", missing)
-        logger.critical("Cannot continue analysis because the CSV structure is invalid")
+        logger.critical("Missing required columns: %s", missing)
         raise ValueError("Colonnes manquantes dans le CSV : " + ", ".join(missing))
 
     df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce")
@@ -32,6 +31,7 @@ def load_readings(path):
 
 
 def summary_by_sensor(df):
+    """Calcule les statistiques par capteur."""
     grouped = df.groupby("sensor_id")
     result = grouped.agg(
         mesures=("timestamp", "count"),
@@ -44,6 +44,7 @@ def summary_by_sensor(df):
 
 
 def find_anomalies(df, column, threshold=3.0):
+    """Detecte les mesures anormales avec le z-score."""
     if column not in ("temperature", "humidity"):
         raise ValueError("La colonne doit être 'temperature' ou 'humidity'.")
 
@@ -65,6 +66,7 @@ def find_anomalies(df, column, threshold=3.0):
 
 
 def daily_mean(df, column="temperature"):
+    """Calcule les moyennes journalieres par capteur."""
     tmp = df.copy()
     tmp["jour"] = tmp["timestamp"].dt.date
     return tmp.groupby(["jour", "sensor_id"])[column].mean().unstack()

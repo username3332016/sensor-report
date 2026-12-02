@@ -116,3 +116,23 @@ sensor-report/
 ## License
 
 MIT, see the `LICENSE` file.
+
+## Static analysis and pre-commit
+
+```bash
+hatch run ruff check .
+hatch run ruff format --check .
+hatch run pre-commit install
+hatch run pre-commit run --all-files
+```
+
+## Documentation
+
+- [Tutorial](docs/tutorials/tutorial.md)
+- [API reference](docs/reference/index.html)
+
+Generate the reference documentation:
+
+```bash
+hatch run pdoc sensor_report -o docs/reference
+```

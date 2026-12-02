@@ -1,30 +1,23 @@
 # Tutorial
 
-This tutorial shows how to install the project, run the analysis and execute the tests.
+This tutorial shows how to analyse the sample sensor data.
 
-## 1. Create the development environment
+## 1. Create the environment
 
     hatch env create
 
-## 2. Run the program
+## 2. Display statistics per sensor
 
-    hatch run python -m sensor_report
+    hatch run sensor-report summary data/sample_readings.csv
 
-## 3. Run the tests
+## 3. Detect abnormal temperatures
 
-    hatch run test
+    hatch run sensor-report anomalies data/sample_readings.csv --column temperature
 
-## 4. Run static analysis
+## 4. Generate a chart
 
-    hatch run ruff check .
+    hatch run sensor-report plot data/sample_readings.csv --output report.png
 
-## 5. Generate the reference documentation
+Open report.png to see the daily average temperature per sensor.
 
-    mkdir -p docs/reference
-    hatch run pdoc sensor_report -o docs/reference
-
-## 6. Open the generated documentation
-
-The generated documentation is available in:
-
-    docs/reference/index.html
+You can also use your own CSV file with the same columns as the sample file.
